@@ -23,8 +23,8 @@ export default function PartPage() {
               const done = isComplete(p, c.id);
               return (
                 <li key={c.id}>
-                  <Link to={`/chapter/${c.id}`} className="flex items-start gap-3 rounded-xl border border-neutral-200 bg-white p-3 no-underline hover:border-yellow-500 dark:border-neutral-800 dark:bg-neutral-900">
-                    <span className={`mt-0.5 flex h-8 w-10 shrink-0 items-center justify-center rounded-md text-sm font-bold ${done ? 'bg-yellow-400 text-black' : 'bg-neutral-200 dark:bg-neutral-800'}`}>{c.id}</span>
+                  <Link to={`/chapter/${c.id}`} className="flex items-start gap-3 rounded-xl border border-neutral-200 bg-white p-3 no-underline hover:border-violet-500 dark:border-neutral-800 dark:bg-neutral-900">
+                    <span className={`mt-0.5 flex h-8 w-10 shrink-0 items-center justify-center rounded-md text-sm font-bold ${done ? 'bg-violet-600 text-white' : 'bg-neutral-200 dark:bg-neutral-800'}`}>{c.id}</span>
                     <span className="min-w-0 flex-1">
                       <span className="block font-medium">{c.title}</span>
                       <span className="mt-1 flex flex-wrap gap-1">

@@ -36,7 +36,7 @@ Needs JDK 17 and the Android SDK (Android Studio installs both). CI builds the s
 
 ### Icons
 
-`assets/icon.svg` is the master (yellow on a black-to-white gradient). The Android launcher, adaptive and splash images under `android/app/src/main/res` and `public/icon-192.png` were rendered from it. If you change the SVG, re-render those PNGs.
+`assets/icon.svg` is the master (a violet gradient running white → violet → black). The Android launcher, adaptive and splash images under `android/app/src/main/res` and `public/icon-192.png` were rendered from it. If you change the SVG, re-render those PNGs.
 
 ## Hosting (free)
 

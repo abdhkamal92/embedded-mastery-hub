@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Link, useParams } from 'react-router-dom';
 import { CHAPTERS, CHAPTER_BY_ID, LIBRARY_BY_ID, TEST_OUT } from '../content';
 import type { Chapter } from '../content/types';
@@ -15,12 +16,14 @@ function InteractiveSlot({ chapter, id, type }: { chapter: string; id: string; t
   const { update } = useProgress();
   return (
     <Card>
-      <div className="flex flex-wrap items-center gap-2">
-        <Badge tone="amber">{TYPE_LABEL[type]}</Badge>
-        <h3 className="font-semibold">{specTitle(id)}</h3>
+      <div className="flex items-center gap-3">
+        <div className="min-w-0 flex-1">
+          <Badge tone="violet">{TYPE_LABEL[type]}</Badge>
+          <h3 className="mt-1 font-semibold leading-snug">{specTitle(id)}</h3>
+        </div>
         <Button
           variant={open ? 'outline' : 'primary'}
-          className="ml-auto"
+          className="shrink-0"
           ariaLabel={`${open ? 'Close' : 'Open'} ${specTitle(id)}`}
           onClick={() => {
             setOpen(!open);
@@ -30,7 +33,13 @@ function InteractiveSlot({ chapter, id, type }: { chapter: string; id: string; t
           {open ? 'Close' : 'Open'}
         </Button>
       </div>
-      {open && <div className="mt-3"><Interactive id={id} /></div>}
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div key="body" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.22, ease: [0.2, 0.8, 0.2, 1] }} className="overflow-hidden">
+            <div className="mt-3"><Interactive id={id} /></div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </Card>
   );
 }
@@ -52,16 +61,28 @@ function Quiz({ ch }: { ch: Chapter }) {
               <div className="space-y-1">
                 {q.options.map((o, j) => {
                   const chosen = ans[i] === j;
-                  const state = submitted ? (j === q.answer ? 'border-green-600 bg-green-50 dark:bg-green-950' : chosen ? 'border-red-600 bg-red-50 dark:bg-red-950' : 'border-neutral-300 dark:border-neutral-700') : chosen ? 'border-yellow-500 bg-yellow-50 dark:bg-yellow-950/40' : 'border-neutral-300 dark:border-neutral-700';
+                  const state = submitted ? (j === q.answer ? 'border-green-600 bg-green-50 dark:bg-green-950' : chosen ? 'border-red-600 bg-red-50 dark:bg-red-950' : 'border-neutral-300 dark:border-neutral-700') : chosen ? 'border-violet-500 bg-violet-50 dark:bg-violet-950/50' : 'border-neutral-300 dark:border-neutral-700';
                   return (
-                    <label key={j} className={`flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm ${state}`}>
-                      <input type="radio" name={`q${i}`} className="accent-yellow-500" checked={chosen} disabled={submitted} onChange={() => setAns(ans.map((a, k) => (k === i ? j : a)))} />
+                    <motion.label
+                      key={j}
+                      animate={submitted && chosen && j !== q.answer ? { x: [0, -6, 6, -4, 4, 0] } : submitted && j === q.answer ? { scale: [1, 1.02, 1] } : { x: 0, scale: 1 }}
+                      transition={{ duration: 0.35 }}
+                      whileTap={submitted ? undefined : { scale: 0.98 }}
+                      className={`flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm transition-colors ${state}`}
+                    >
+                      <input type="radio" name={`q${i}`} className="accent-violet-500" checked={chosen} disabled={submitted} onChange={() => setAns(ans.map((a, k) => (k === i ? j : a)))} />
                       <Inline text={o} />
-                    </label>
+                    </motion.label>
                   );
                 })}
               </div>
-              {submitted && <p className="mt-2 text-sm text-neutral-700 dark:text-neutral-300"><Inline text={q.explain} /></p>}
+              <AnimatePresence>
+                {submitted && (
+                  <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ delay: 0.05 * i }} className="mt-2 rounded-lg border-l-4 border-violet-500 bg-violet-50 px-3 py-2 text-sm text-neutral-800 dark:bg-violet-950/40 dark:text-neutral-200">
+                    <Inline text={q.explain} />
+                  </motion.p>
+                )}
+              </AnimatePresence>
             </fieldset>
           </li>
         ))}
@@ -71,7 +92,7 @@ function Quiz({ ch }: { ch: Chapter }) {
           <Button disabled={ans.some((a) => a === null)} onClick={() => { setSubmitted(true); update((s) => recordQuiz(s, ch.id, res.ratio)); }}>Submit answers</Button>
         ) : (
           <>
-            <p role="status" className="font-semibold">{res.correct} / {res.total} · {Math.round(res.ratio * 100)} % {res.ratio >= PASS_MARK ? '· passed' : `· ${Math.round(PASS_MARK * 100)} % needed`}</p>
+            <motion.p initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 400, damping: 22 }} role="status" className={`rounded-lg px-3 py-2 font-semibold ${res.ratio >= PASS_MARK ? 'bg-green-100 text-green-900 dark:bg-green-900/50 dark:text-green-100' : 'bg-amber-100 text-amber-900 dark:bg-amber-900/50 dark:text-amber-100'}`}>{res.correct} / {res.total} · {Math.round(res.ratio * 100)} % {res.ratio >= PASS_MARK ? '· passed' : `· ${Math.round(PASS_MARK * 100)} % needed`}</motion.p>
             <Button variant="outline" onClick={() => { setAns(ch.quiz.map(() => null)); setSubmitted(false); }}>Retry</Button>
           </>
         )}
@@ -91,7 +112,7 @@ export default function ChapterPage() {
   return (
     <article className="space-y-6" key={ch.id}>
       <header>
-        <p className="text-sm text-neutral-500 dark:text-neutral-400"><Link to={`/part/${ch.part}`}>Part {ch.part}</Link> · Chapter {ch.id}</p>
+        <p className="text-sm text-neutral-500 dark:text-neutral-400"><Link to={`/part/${ch.part}`} className="inline-flex min-h-[44px] items-center font-medium text-violet-700 dark:text-violet-300">← Part {ch.part}</Link> · Chapter {ch.id}</p>
         <h1 className="text-2xl font-bold">{ch.title}</h1>
         <div className="mt-2 flex flex-wrap gap-1">
           {isComplete(p, ch.id) && <Badge tone="green">Complete</Badge>}

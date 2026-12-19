@@ -44,8 +44,8 @@ export default function ProgressPage() {
                   <span className="w-36 shrink-0 truncate" title={b.title}>{b.id}. {b.title}</span>
                   <div className="relative h-7 flex-1">
                     <div className="absolute h-full overflow-hidden rounded-md bg-neutral-200 dark:bg-neutral-800" style={{ left: `${(b.startWeek / total) * 100}%`, width: `${(b.weeks / total) * 100}%` }}>
-                      <div className="h-full bg-gradient-to-r from-yellow-600 to-yellow-300" style={{ width: `${pr.ratio * 100}%` }} />
-                      <span className="absolute inset-0 flex items-center px-2 text-[11px] font-medium text-black dark:text-white">{fmt(b.start)} → {fmt(b.end)}</span>
+                      <div className="h-full bg-gradient-to-r from-violet-400 to-violet-300 dark:from-violet-700 dark:to-violet-600" style={{ width: `${pr.ratio * 100}%` }} />
+                      <span className="absolute inset-0 flex items-center px-2 text-[11px] font-medium text-neutral-900 dark:text-white">{fmt(b.start)} → {fmt(b.end)}</span>
                     </div>
                   </div>
                   <label className="sr-only" htmlFor={`w-${b.id}`}>Weeks for {b.id}</label>
@@ -68,7 +68,7 @@ export default function ProgressPage() {
               <p className="mt-2 text-sm text-neutral-700 dark:text-neutral-300"><strong>Exit artefact:</strong> {m.exit}</p>
               <div className="mt-2 flex flex-wrap gap-1">
                 {m.chapters.map((c) => (
-                  <Link key={c} to={`/chapter/${c}`} title={CHAPTER_BY_ID[c]?.title} className={`rounded px-2 py-1 text-xs font-semibold no-underline ${isComplete(p, c) ? 'bg-yellow-400 text-black' : 'bg-neutral-200 dark:bg-neutral-800'}`}>{c}</Link>
+                  <Link key={c} to={`/chapter/${c}`} title={CHAPTER_BY_ID[c]?.title} className={`rounded px-2 py-1 text-xs font-semibold no-underline ${isComplete(p, c) ? 'bg-violet-600 text-white' : 'bg-neutral-200 dark:bg-neutral-800'}`}>{c}</Link>
                 ))}
               </div>
             </Card>
