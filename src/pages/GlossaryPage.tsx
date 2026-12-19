@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import { GLOSSARY } from '../content';
 import { Badge, Button, Card } from '../components/ui';
 import { dueCards, reviewCard } from '../lib/progress';
@@ -23,13 +24,29 @@ function Flashcards() {
       </div>
       {card ? (
         <>
-          <button type="button" onClick={() => setFlip(!flip)} aria-live="polite" className="brand-gradient flex min-h-[220px] w-full items-center justify-center rounded-2xl p-1 text-left">
-            <span className="flex h-full min-h-[212px] w-full flex-col items-center justify-center rounded-xl bg-black/80 p-6 text-center text-white">
-              <span className="text-xs uppercase tracking-wide text-yellow-400">{card.domain} · box {p.cards[card.term]?.box ?? 1}</span>
-              <span className="mt-2 text-2xl font-bold">{card.term}</span>
-              {flip ? <span className="mt-3 max-w-prose text-neutral-100">{card.def}</span> : <span className="mt-3 text-sm text-neutral-300">Tap to reveal</span>}
-            </span>
-          </button>
+          <AnimatePresence mode="wait">
+            <motion.div key={card.term} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -40 }} transition={{ duration: 0.2 }} style={{ perspective: 1000 }}>
+              <motion.button
+                type="button"
+                onClick={() => setFlip(!flip)}
+                aria-label={flip ? `${card.term}: ${card.def}. Tap to hide.` : `${card.term}. Tap to reveal the definition.`}
+                animate={{ rotateY: flip ? 180 : 0 }}
+                transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
+                style={{ transformStyle: 'preserve-3d' }}
+                className="brand-gradient relative block min-h-[240px] w-full rounded-2xl p-1 text-center"
+              >
+                <span className="absolute inset-1 flex flex-col items-center justify-center rounded-xl bg-black/85 p-6 text-white" style={{ backfaceVisibility: 'hidden' }}>
+                  <span className="text-xs uppercase tracking-wide text-violet-300">{card.domain} · box {p.cards[card.term]?.box ?? 1}</span>
+                  <span className="mt-2 text-2xl font-bold">{card.term}</span>
+                  <span className="mt-3 text-sm text-neutral-300">Tap to reveal</span>
+                </span>
+                <span className="absolute inset-1 flex flex-col items-center justify-center rounded-xl bg-black/85 p-6 text-white" style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}>
+                  <span className="text-xs uppercase tracking-wide text-violet-300">{card.term}</span>
+                  <span className="mt-3 max-w-prose text-neutral-100">{card.def}</span>
+                </span>
+              </motion.button>
+            </motion.div>
+          </AnimatePresence>
           {flip && (
             <div className="flex gap-2">
               <Button variant="outline" className="flex-1" onClick={() => { update((s) => reviewCard(s, card.term, false)); setFlip(false); }}>Again</Button>

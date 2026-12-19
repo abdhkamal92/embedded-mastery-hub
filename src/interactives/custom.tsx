@@ -151,7 +151,7 @@ export function LutEditor() {
                   </td>
                 ))}
                 <td className="px-1">
-                  <button type="button" aria-label={`toggle output for address ${i}`} className={`h-6 w-8 rounded ${truth[i] ? 'bg-yellow-400 text-black' : 'bg-neutral-200 dark:bg-neutral-700'}`} onClick={() => setTruth(truth.map((t, j) => (j === i ? !t : t)))}>
+                  <button type="button" aria-label={`toggle output for address ${i}`} className={`h-6 w-8 rounded ${truth[i] ? 'bg-violet-600 text-white' : 'bg-neutral-200 dark:bg-neutral-700'}`} onClick={() => setTruth(truth.map((t, j) => (j === i ? !t : t)))}>
                     {truth[i] ? 1 : 0}
                   </button>
                 </td>
@@ -361,7 +361,7 @@ export function JtagTap() {
   const dr = Object.keys(TAP).filter((s) => s.endsWith('-DR') || s === 'Select-DR-Scan');
   const ir = Object.keys(TAP).filter((s) => s.endsWith('-IR') || s === 'Select-IR-Scan');
   const cell = (s: string) => (
-    <div key={s} className={`rounded border px-2 py-1 text-xs transition-colors ${s === state ? 'border-yellow-500 bg-yellow-400 text-black' : 'border-neutral-300 dark:border-neutral-600'}`}>
+    <div key={s} className={`rounded border px-2 py-1 text-xs transition-colors ${s === state ? 'border-violet-500 bg-violet-600 text-white' : 'border-neutral-300 dark:border-neutral-600'}`}>
       {s}
     </div>
   );

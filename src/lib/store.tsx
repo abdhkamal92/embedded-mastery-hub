@@ -1,5 +1,6 @@
 import { createContext, ReactNode, useCallback, useContext, useEffect, useState } from 'react';
 import { loadProgress, ProgressState, saveProgress } from './progress';
+import { setStatusBar } from './native';
 
 interface Ctx { p: ProgressState; update: (f: (s: ProgressState) => ProgressState) => void }
 const C = createContext<Ctx | null>(null);
@@ -26,6 +27,7 @@ export function useTheme(): [Theme, () => void] {
     document.documentElement.classList.toggle('dark', t === 'dark');
     localStorage.setItem('emh.theme', t);
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'dark' ? '#0a0a0a' : '#fafaf9');
+    void setStatusBar(t === 'dark');
   }, [t]);
   return [t, () => setT((x) => (x === 'dark' ? 'light' : 'dark'))];
 }

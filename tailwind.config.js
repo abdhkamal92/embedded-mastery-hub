@@ -6,7 +6,7 @@ export default {
     extend: {
       fontFamily: { mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'] },
       colors: {
-        accent: { DEFAULT: '#facc15', deep: '#ca8a04' },
+        accent: { DEFAULT: '#7c3aed', light: '#c4b5fd' },
       },
     },
   },

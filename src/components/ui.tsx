@@ -2,7 +2,7 @@ import { ReactNode } from 'react';
 
 export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
-    <div className={`rounded-xl border border-neutral-200 bg-white p-4 shadow-sm dark:border-neutral-700 dark:bg-neutral-900 ${className}`}>
+    <div className={`min-w-0 rounded-xl border border-neutral-200 bg-white p-4 shadow-sm dark:border-neutral-700 dark:bg-neutral-900 ${className}`}>
       {children}
     </div>
   );
@@ -36,7 +36,7 @@ export function Button({
   ariaLabel?: string;
 }) {
   const v = {
-    primary: 'bg-yellow-400 text-black hover:bg-yellow-300 disabled:bg-neutral-300 disabled:text-neutral-600',
+    primary: 'bg-violet-600 text-white hover:bg-violet-500 disabled:bg-neutral-300 disabled:text-neutral-600',
     ghost: 'hover:bg-neutral-100 dark:hover:bg-neutral-800',
     outline: 'border border-neutral-300 hover:bg-neutral-50 dark:border-neutral-600 dark:hover:bg-neutral-800',
   }[variant];
@@ -46,7 +46,7 @@ export function Button({
       aria-label={ariaLabel}
       disabled={disabled}
       onClick={onClick}
-      className={`inline-flex min-h-[40px] items-center justify-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500 ${v} ${className}`}
+      className={`inline-flex min-h-[44px] items-center justify-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium transition active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 ${v} ${className}`}
     >
       {children}
     </button>
@@ -78,7 +78,7 @@ export function Slider({
       </span>
       <input
         type="range"
-        className="mt-1 w-full accent-yellow-500"
+        className="mt-1 w-full "
         min={min}
         max={max}
         step={step}

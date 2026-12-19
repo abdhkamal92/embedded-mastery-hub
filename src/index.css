@@ -7,7 +7,22 @@
 html, body { -webkit-tap-highlight-color: transparent; }
 body { @apply bg-stone-50 text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100; padding-bottom: env(safe-area-inset-bottom); }
 a { @apply underline-offset-2; }
-.brand-gradient { background: linear-gradient(135deg, #000 0%, #1a1400 22%, #eab308 48%, #facc15 62%, #fef08a 85%, #fff 100%); }
-.brand-text { background: linear-gradient(90deg, #854d0e, #a16207 50%, #ca8a04); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.brand-gradient { background: linear-gradient(135deg, #ffffff 0%, #ede9fe 14%, #c4b5fd 28%, #8b5cf6 44%, #6d28d9 58%, #4c1d95 72%, #1e0b3d 87%, #000000 100%); }
+.brand-text { background: linear-gradient(90deg, #4c1d95, #6d28d9 50%, #7c3aed); -webkit-background-clip: text; background-clip: text; color: transparent; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
-.dark .brand-text { background-image: linear-gradient(90deg, #ca8a04, #facc15 50%, #fef9c3); }
+.dark .brand-text { background-image: linear-gradient(90deg, #c4b5fd, #a78bfa 50%, #ede9fe); }
+.brand-gradient-rev { background: linear-gradient(315deg, #ffffff 0%, #ede9fe 14%, #c4b5fd 28%, #8b5cf6 44%, #6d28d9 58%, #4c1d95 72%, #1e0b3d 87%, #000000 100%); }
+
+/* ---- Touch-friendly controls (44 px targets on phones) ---- */
+input[type='range'] { -webkit-appearance: none; appearance: none; height: 32px; background: transparent; touch-action: pan-y; cursor: pointer; }
+input[type='range']::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: linear-gradient(90deg, #4c1d95, #8b5cf6, #ddd6fe); }
+input[type='range']::-moz-range-track { height: 6px; border-radius: 999px; background: linear-gradient(90deg, #4c1d95, #8b5cf6, #ddd6fe); }
+input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -9px; border-radius: 50%; background: #fff; border: 3px solid #7c3aed; box-shadow: 0 1px 4px rgb(0 0 0 / 0.35); transition: transform 0.12s; }
+input[type='range']::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 3px solid #7c3aed; }
+input[type='range']:active::-webkit-slider-thumb { transform: scale(1.2); }
+input[type='range']:focus-visible { outline: 2px solid #8b5cf6; outline-offset: 2px; border-radius: 6px; }
+@media (pointer: coarse) {
+  input[type='number'], input[type='text'], input[type='search'], select { min-height: 44px; }
+  input[type='checkbox'], input[type='radio'] { width: 20px; height: 20px; }
+}
+.katex-display { overflow-x: auto; overflow-y: hidden; padding-bottom: 2px; }

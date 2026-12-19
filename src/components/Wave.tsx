@@ -19,7 +19,7 @@ export function Wave({ signals, highlight, cellWidth = 26, marks = [] }: { signa
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={`timing diagram: ${signals.map((s) => s.name).join(', ')}`}>
       {highlight && (
-        <rect x={nameW + highlight[0] * cellWidth} y={0} width={(highlight[1] - highlight[0]) * cellWidth} height={H} fill="#fde68a" opacity={0.45} />
+        <rect x={nameW + highlight[0] * cellWidth} y={0} width={(highlight[1] - highlight[0]) * cellWidth} height={H} fill="#a78bfa" opacity={0.3} />
       )}
       {Array.from({ length: cells + 1 }, (_, i) => (
         <line key={i} x1={nameW + i * cellWidth} x2={nameW + i * cellWidth} y1={0} y2={H} stroke="currentColor" opacity={0.07} />

@@ -178,7 +178,7 @@ export function WalkEngine({ spec }: { spec: WalkSpec }) {
             <li key={n} className="flex items-center gap-1">
               <span
                 className={`rounded-md border px-2 py-1 transition-colors duration-300 ${
-                  active.includes(k) ? 'border-yellow-500 bg-yellow-400 text-black' : 'border-neutral-300 dark:border-neutral-600'
+                  active.includes(k) ? 'border-violet-500 bg-violet-600 text-white' : 'border-neutral-300 dark:border-neutral-600'
                 }`}
               >
                 {n}
@@ -420,7 +420,7 @@ export function RigEngine({ spec }: { spec: RigSpec }) {
                       draggable
                       onDragStart={(e) => e.dataTransfer.setData('text/plain', p.id)}
                       onClick={() => setSel([...sel, p.id])}
-                      className="min-h-[36px] rounded-md border border-neutral-300 bg-white px-2 py-1 text-xs hover:border-yellow-500 dark:border-neutral-600 dark:bg-neutral-800"
+                      className="min-h-[36px] rounded-md border border-neutral-300 bg-white px-2 py-1 text-xs hover:border-violet-500 dark:border-neutral-600 dark:bg-neutral-800"
                       title={Object.entries(p.props)
                         .map(([k, v]) => `${k}: ${v}`)
                         .join(', ')}
@@ -453,7 +453,7 @@ export function RigEngine({ spec }: { spec: RigSpec }) {
                       .join(' · ')}
                   </span>
                 </span>
-                <button type="button" className="ml-2 min-h-[28px] px-2 text-red-600" aria-label={`Remove ${p.name}`} onClick={() => setSel(sel.filter((_, j) => j !== k))}>
+                <button type="button" className="ml-2 min-h-[44px] min-w-[44px] rounded-lg text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950" aria-label={`Remove ${p.name}`} onClick={() => setSel(sel.filter((_, j) => j !== k))}>
                   ✕
                 </button>
               </li>
@@ -516,7 +516,7 @@ export function TimelineEngine({ spec }: { spec: TimelineSpec }) {
             <input aria-label="phase name" className="rounded border border-neutral-300 bg-white p-1 dark:border-neutral-600 dark:bg-neutral-800" value={b.name} onChange={(e) => setBlocks(blocks.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))} />
             <input aria-label="current mA" type="number" step="any" className="rounded border border-neutral-300 bg-white p-1 font-mono dark:border-neutral-600 dark:bg-neutral-800" value={b.currentMa} onChange={(e) => setBlocks(blocks.map((x, j) => (j === i ? { ...x, currentMa: parseFloat(e.target.value) || 0 } : x)))} />
             <input aria-label="duration s" type="number" step="any" className="rounded border border-neutral-300 bg-white p-1 font-mono dark:border-neutral-600 dark:bg-neutral-800" value={b.durationS} onChange={(e) => setBlocks(blocks.map((x, j) => (j === i ? { ...x, durationS: parseFloat(e.target.value) || 0 } : x)))} />
-            <button type="button" aria-label="remove phase" className="text-red-600" onClick={() => setBlocks(blocks.filter((_, j) => j !== i))}>
+            <button type="button" aria-label="remove phase" className="min-h-[44px] min-w-[44px] rounded-lg text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950" onClick={() => setBlocks(blocks.filter((_, j) => j !== i))}>
               ✕
             </button>
           </div>
