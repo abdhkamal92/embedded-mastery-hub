@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+.dark { color-scheme: dark; }
+html, body { -webkit-tap-highlight-color: transparent; }
+body { @apply bg-stone-50 text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100; padding-bottom: env(safe-area-inset-bottom); }
+a { @apply underline-offset-2; }
+.brand-gradient { background: linear-gradient(135deg, #000 0%, #1a1400 22%, #eab308 48%, #facc15 62%, #fef08a 85%, #fff 100%); }
+.brand-text { background: linear-gradient(90deg, #854d0e, #a16207 50%, #ca8a04); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+.dark .brand-text { background-image: linear-gradient(90deg, #ca8a04, #facc15 50%, #fef9c3); }
