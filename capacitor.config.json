@@ -1,0 +1,6 @@
+{
+  "appId": "io.github.abdhkamal92.embeddedhub",
+  "appName": "Embedded Mastery Hub",
+  "webDir": "dist",
+  "android": { "allowMixedContent": false }
+}
