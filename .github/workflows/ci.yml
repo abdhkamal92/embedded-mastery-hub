@@ -41,7 +41,9 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - uses: android-actions/setup-android@v3
+      # ubuntu-latest ships the Android SDK (ANDROID_HOME); android-actions/setup-android@v3
+      # failed here installing the removed 'tools' package, so rely on the preinstalled SDK.
+      - run: echo "sdk.dir=$ANDROID_HOME" > android/local.properties
       - run: npm ci
       - run: npx vite build
       - run: npx cap sync android
